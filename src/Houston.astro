@@ -1,0 +1,41 @@
+---
+/* An engraved take on the scales and downtown skyline from the former letterhead. */
+const towers = [
+  [56,140,23], [86,122,33], [127,93,31], [165,109,18], [190,69,52],
+  [250,123,23], [280,146,15], [504,132,33], [550,102,24], [581,41,43],
+  [636,81,34], [678,128,28], [713,146,24],
+]
+---
+<svg class="houston" role="img" aria-label="Houston" viewBox="0 0 800 202" fill="none" stroke="currentColor" stroke-linejoin="round">
+ <defs>
+   <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white"/><stop offset=".8" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+   <pattern id="windows" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M1 1v3" opacity=".65"/></pattern>
+   <mask id="frame"><rect width="800" height="200" fill="url(#fade)"/></mask>
+ </defs>
+ <g mask="url(#frame)" stroke-width="1.35">
+  <path d="M0 167H800M55 173H745M150 179H650" opacity=".7"/>
+  <path d="M114 122V87l33-33 11 11v43M147 55V92m-23-14 5 5m6-16 5 5M192 69V58h8V48h7V38h21v10h8v10h5v11M212 38V28h11v10M205 58h29m-45 5h51M582 41l7-9h35v9m-10 0v125M632 80l28-21 10 21M56 138v-10h18v10m472-36V88l27-13v27"/>
+  {towers.map(([x,y,w])=><g>
+    <path d={`M${x} 166V${y}h${w}V166M${x+6} ${y}V166`} />
+    <rect x={x+8} y={y+4} width={w-10} height={160-y} fill="url(#windows)" stroke="none"/>
+  </g>)}
+  <g stroke-width="1.8">
+   <path d="M0 159h35v-6h22v-5h58v11h35v-6h18v-7h12v-7h28v12h18v10h29v-4h46M495 158h58v-6h38v-7h29v13h26v-11h21v11h16v-7h32v10h85"/>
+  </g>
+ </g>
+ <g stroke-width="3">
+   <path d="M399 11l5 10-1 12 3 102 5 14h-22l5-14 2-102-1-12Z" fill="currentColor"/>
+   <path d="M376 159h48l-7-8h-34ZM367 167h66l-5-6h-56Z"/>
+   <path d="M312 50C345 57 367 26 400 35C433 26 455 57 488 50L482 56Q464 58 435 49Q411 40 400 46Q389 40 365 49Q336 58 318 56Z" fill="currentColor"/>
+   <circle cx="400" cy="39" r="9" fill="var(--field)"/>
+   <circle cx="400" cy="39" r="2" fill="currentColor"/>
+   {[322,478].map(x=><g transform={`translate(${x} 55)`}>
+     <circle cy="3" r="4"/>
+     <path d="M-32 62 0 7 32 62M0 7V62" stroke-width="2"/>
+     <path d="M-36 62H36Q28 81 0 81T-36 62Z" fill="currentColor"/>
+     <path d="M-29 67H29" stroke="var(--field)" stroke-width="2"/>
+   </g>)}
+   <path stroke-width="1.5" d="M366 5l10 16m58-16-10 16M349 15l14 11m88-11-14 11M388 6l2 10m22-10-2 10"/>
+ </g>
+ <path d="M218 187H582M288 193H512" opacity=".65"/>
+</svg>
